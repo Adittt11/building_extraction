@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"esbuild main.jsx --bundle --minify --outfile=../static/atap.js"},"dependencies":{"esbuild":"^0.21.5","lucide-react":"^1.17.0","react":"^18.3.1","react-dom":"^18.3.1"}}

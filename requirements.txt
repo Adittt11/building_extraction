@@ -1,0 +1,6 @@
+Flask
+numpy
+pillow
+scipy
+torch>=2.6
+torchvision
