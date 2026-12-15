@@ -3,7 +3,7 @@ import {ArrowRight,Layers,Timer,ScanLine,Cpu,ChartColumn,History} from 'lucide-r
 import metrics from './metrics.json'
 
 export const keys=Object.keys(metrics)
-export const name=k=>({plain50:'ResNet50',ref101:'ResNet101 FDA',resnet50:'ResNet50 + MSFA'})[k]||k.replace('resnet','ResNet')
+export const name=k=>({resnet152_baseline:'ResNet152 Baseline',resnet152_fda_adaptif:'ResNet152 FDA Adaptif',resnet152:'ResNet152 FDA',resnet152_no_fda:'ResNet152 No FDA',resnet101_grid:'ResNet101 Grid',plain50:'ResNet50',ref101:'ResNet101 FDA',resnet50:'ResNet50 + MSFA'})[k]||k.replace('resnet','ResNet')
 export const fmt=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2})
 const avg=a=>a.length?a.reduce((n,r)=>n+r.seconds,0)/a.length:null
 const scores={IoU_building:'IoU',F1_building:'Dice / F1',Precision_building:'Precision',Recall_building:'Recall',Pixel_Accuracy:'Akurasi piksel',seconds:'Waktu proses'}
@@ -40,7 +40,7 @@ function Chart({rows}){
       <div className="bar"><span>{name(k)}</span><b>{values[i]==null?'Belum diuji':fmt(values[i])+(time?' dtk':'%')}</b></div>
       <div className="track"><div style={{width:(values[i]||0)/max*100+'%'}}/></div>
     </div>)}
-    <small>{time?'Durasi mencakup pemrosesan citra per bagian, tanpa pemuatan model. Ukuran gambar dapat berbeda.':'Skor BPN memakai checkpoint best tanpa referensi saat inferensi. Aplikasi memakai checkpoint final untuk ResNet50 + MSFA, sehingga skornya hanya sebagai referensi.'}</small>
+    <small>{time?'Durasi mencakup pemrosesan citra per bagian, tanpa pemuatan model. Ukuran gambar dapat berbeda.':'ResNet101 Grid memakai pembagian data uji berbeda, sehingga skor tidak bisa dibandingkan langsung. Skor BPN memakai checkpoint best tanpa referensi saat inferensi. Aplikasi memakai checkpoint final untuk ResNet50 + MSFA, sehingga skornya hanya sebagai referensi.'}</small>
   </section>
 }
 

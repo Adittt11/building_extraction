@@ -80,7 +80,7 @@ function Viewer({src,result,busy,ratio,selected}){
   </section>
 }
 
-const variant=k=>k==='resnet50'?'U-Net V4 · Final':k==='ref101'?'FDA + Entropy · Best':'U-Net V3 · Best'
+const variant=k=>k==='resnet152_baseline'?'U-Net · Ablasi A · Epoch 48':k==='resnet152_fda_adaptif'?'FDA adaptif · Epoch 50':k==='resnet152_no_fda'?'BPN saja · Epoch 37':k==='resnet152'?'FDA saat training · Epoch 49':k==='resnet101_grid'?'U-Net V3 · Grid · Best 34':k==='resnet50'?'U-Net V4 · Final':k==='ref101'?'FDA + Entropy · Best':'U-Net V3 · Best'
 function App(){
   const [page,go]=useState('dashboard')
   const [rows,setRows]=useState([])
@@ -205,7 +205,7 @@ function App(){
       </label>
       <span className="status"><i className={model?'online':''}/>{model?'API lokal aktif':model===null?'Menghubungkan…':'API tidak terhubung'}</span></nav></header>
     <main>
-      {model?.models?.length<5&&<p role="status">Bobot tersedia untuk {model.models.length} dari 5 model. Lihat README untuk memasang bobot lokal.</p>}
+      {model?.models?.length<keys.length&&<p role="status">Bobot tersedia untuk {model.models.length} dari {keys.length} model. Lihat README untuk memasang bobot lokal.</p>}
       {databaseError&&<p role="alert">{databaseError}</p>}
       {busy&&<p role="status">Memproses {progress}…</p>}
       {page==='dashboard'&&<Dashboard rows={rows} selected={selected} count={model?.models?.length} go={go} view={view}/>}
@@ -252,6 +252,7 @@ function App(){
             </button>
             <div className="file"><img src={src} alt=""/><div><b>{file?.name||'Citra contoh'}</b><small>{file?'Citra unggahan':'img_grid001_tile002.png'}</small></div>
             {file&&<button disabled={busy} title="Gunakan citra contoh" onClick={()=>choose()}><RotateCcw/></button>}</div>
+            {selected==='resnet152_baseline'&&<small className="reference">Decoder U-Net standar dengan skip connection. Tanpa FDA, Attention Gate, ASPP, Boundary Head, atau MixStyle.</small>}
             {selected==='ref101'&&refControl}
             {selected==='resnet50'&&<small className="reference">MSFA (Multi-Scale Feature Aggregation) menggabungkan fitur dari empat skala decoder sebelum menghasilkan mask bangunan.</small>}
             <button disabled={busy||!model?.models?.length} onClick={()=>run()} className="primary"><ScanLine/>{busy?'Memproses…':'Jalankan segmentasi'}<ArrowRight/></button>

@@ -33,7 +33,11 @@ torch.set_num_threads(min(4, torch.get_num_threads()))
 models = {
     'plain50': ('U-Net V3 · ResNet50', root / 'r50.pt', plain50),
     'ref101': ('ResNet101 · FDA + Entropy', root / 'ref101.pt', ref101),
-    'resnet152': ('U-Net V3 · ResNet152', path, build_model),
+    'resnet152': ('U-Net V3 · ResNet152 FDA', path, build_model),
+    'resnet152_fda_adaptif': ('ResNet152 FDA Adaptif', root / 'weights152_fda_adaptif.pt', build_model),
+    'resnet152_baseline': ('U-Net · ResNet152 Baseline', root / 'weights152_baseline.pt', build_model),
+    'resnet152_no_fda': ('U-Net V3 · ResNet152 No FDA', root / 'weights152_no_fda.pt', build_model),
+    'resnet101_grid': ('U-Net V3 · ResNet101 Grid', root / 'weights101_grid.pt', build101),
     'resnet101': ('U-Net V3 · ResNet101', root / 'weights101.pt', build101),
     'resnet50': ('U-Net V4 · ResNet50 + MSFA', root / 'backup_r50/weights.pt', build50),
 }

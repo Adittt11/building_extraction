@@ -1,6 +1,6 @@
 # Vision Lab — segmentasi bangunan
 
-Vision Lab adalah aplikasi React dan Flask untuk segmentasi bangunan pada citra udara menggunakan PyTorch. Fitur utamanya mencakup perbandingan lima model, grafik evaluasi, tampilan layar penuh, ekspor mask PNG dan riwayat SQLite lokal.
+Vision Lab adalah aplikasi React dan Flask untuk segmentasi bangunan pada citra udara menggunakan PyTorch. Fitur utamanya mencakup perbandingan sembilan model, grafik evaluasi, tampilan layar penuh, ekspor mask PNG dan riwayat SQLite lokal.
 
 ## Menjalankan di macOS atau Linux
 
@@ -23,13 +23,17 @@ Berkas bobot tidak disertakan dalam repositori. Salin berkas berikut dari instal
 
 | Lokasi | Model |
 | --- | --- |
-| `weights152.pt` | ResNet152 |
+| `weights152.pt` | ResNet152 FDA |
+| `weights152_fda_adaptif.pt` | ResNet152 FDA Adaptif |
+| `weights152_baseline.pt` | ResNet152 Baseline |
+| `weights152_no_fda.pt` | ResNet152 No FDA |
+| `weights101_grid.pt` | ResNet101 Grid |
 | `weights101.pt` | ResNet101 |
 | `r50.pt` | ResNet50 |
 | `ref101.pt` | ResNet101 FDA |
 | `backup_r50/weights.pt` | ResNet50 + MSFA |
 
-Untuk pemilik checkpoint asli, skrip extract.py, extract101.py dan extract_extra.py membaca struktur eksperimen di direktori induk. Jalankan hanya jika perlu mengekstrak ulang model terkait. Skrip tersebut tidak mengunduh data dan tidak mengekstrak ResNet50 + MSFA.
+Untuk pemilik checkpoint asli, skrip extract.py, extract152_baseline.py, extract152_no_fda.py, extract152_fda_adaptif.py, extract101.py, extract101_grid.py dan extract_extra.py membaca struktur eksperimen di direktori induk. Jalankan hanya jika perlu mengekstrak ulang model terkait. Skrip tersebut tidak mengunduh data dan tidak mengekstrak ResNet50 + MSFA.
 
 ## Menggunakan website
 
@@ -70,15 +74,23 @@ GET /api/model menyediakan daftar models. Kirim kolom multipart model bersama im
 | --- | --- | --- |
 | plain50 | U-Net V3 tanpa MSFA | r50.pt, best epoch 48 |
 | ref101 | ResNet101 FDA + Entropy | ref101.pt, best epoch 46 |
+| resnet152_fda_adaptif | U-Net V3 FDA adaptif (75 % saat training) | weights152_fda_adaptif.pt, best epoch 50 |
+| resnet152_baseline | U-Net BPN, ablasi A tanpa modul tambahan dan FDA | weights152_baseline.pt, best epoch 48 |
+| resnet152_no_fda | U-Net V3 BPN saja | weights152_no_fda.pt, best epoch 37 |
 | resnet152 (default) | U-Net V3 | weights152.pt, best epoch 49 |
+| resnet101_grid | U-Net V3 Grid | weights101_grid.pt, best epoch 34 |
 | resnet101 | U-Net V3 | weights101.pt, best epoch 33 |
 | resnet50 | U-Net V4 + MSFA | backup_r50/weights.pt, final epoch 50 |
 
 ## Dashboard, perbandingan, dan riwayat
 
-Dashboard memuat metrik dari frontend/metrics.json, salinan bpn_test_metrics_evaluate.json untuk lima eksperimen BPN Test. Metrik F1 kelas bangunan setara dengan Dice untuk mask biner. Evaluasi memakai best, sedangkan prediksi aplikasi ResNet50 + MSFA memakai final. Waktu proses lokal dihitung selama segmentasi termasuk seluruh potongan dan pascaproses, tanpa pemuatan bobot, transfer data atau penyimpanan. Rata-rata lintas gambar tidak mengontrol resolusi atau jumlah potongan.
+ResNet152 No FDA memakai eksperimen v3_r152_bpn_only_b8, dilatih hanya dengan BPN. ResNet152 FDA adalah model lama dengan FDA saat training. Keduanya memprediksi langsung tanpa gambar referensi.
 
-Di Perbandingan, pilih gambar lalu tekan Bandingkan 5 model. Model berjalan berurutan. Setiap prediksi sukses menambah satu baris ke riwayat. Buka Detail untuk melihat overlay, mask, layar penuh dan unduhan.
+ResNet101 Grid memakai dataset_split_grid dari eksperimen v3_r101_grid_b8_new. Data uji berbeda dari ResNet101 lama sehingga perubahan skor tidak mengisolasi pengaruh model.
+
+Dashboard memuat metrik dari frontend/metrics.json, salinan bpn_test_metrics_evaluate.json untuk sembilan eksperimen BPN Test. Metrik F1 kelas bangunan setara dengan Dice untuk mask biner. Evaluasi memakai best, sedangkan prediksi aplikasi ResNet50 + MSFA memakai final. Waktu proses lokal dihitung selama segmentasi termasuk seluruh potongan dan pascaproses, tanpa pemuatan bobot, transfer data atau penyimpanan. Rata-rata lintas gambar tidak mengontrol resolusi atau jumlah potongan.
+
+Di Perbandingan, pilih gambar lalu tekan Bandingkan 9 model. Model berjalan berurutan. Setiap prediksi sukses menambah satu baris ke riwayat. Buka Detail untuk melihat overlay, mask, layar penuh dan unduhan.
 
 SQLite menyimpan nama berkas, citra RGB PNG, mask dan statistik di vision.sqlite3 di samping app.py. Citra yang sama dideduplikasi. Riwayat tetap ada setelah server ditutup, tanpa penghapusan otomatis. Sesi lama sebelum SQLite tidak diimpor. Simpan database secara privat dan jangan publikasikan server ini karena API riwayat tidak memiliki autentikasi. Untuk pencadangan, hentikan server sebelum menyalin database. Variabel VISION_DB dapat memilih database terpisah.
 

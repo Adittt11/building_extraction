@@ -75,6 +75,25 @@
     "Loss": 0.057684864316667826,
     "source": "../output_H100_resnet100_ref/l4_b8/evaluation_aug_unet_r101_custom_ag-aspp_imn_fda_rgb_entropy_beta0.01/bpn_test_metrics_evaluate.json"
   },
+  "resnet152_baseline": {
+    "IoU_building": 0.8818075656890869,
+    "Precision_building": 0.938347339630127,
+    "Recall_building": 0.9360396862030029,
+    "F1_building": 0.9371920228004456,
+    "Pixel_Accuracy": 0.9790036082267761,
+    "Confusion_Matrix": [
+      [
+        11641063,
+        145697
+      ],
+      [
+        151523,
+        2217493
+      ]
+    ],
+    "Loss": 0.32160080330712454,
+    "source": "../output_unet_resnet152_baseline/unet_r152_baseline_b8/evaluation_aug_unet_r152_custom_A_imn_bpn_only/bpn_test_metrics_evaluate.json"
+  },
   "resnet152": {
     "IoU_building": 0.8820635676383972,
     "Precision_building": 0.9385298490524292,
@@ -93,5 +112,62 @@
     ],
     "Loss": 0.3336990752390453,
     "source": "../output_v3_resnet152/v3_r152_b8/evaluation_aug_unet_r152_custom_E_imn_fdatrain/bpn_test_metrics_evaluate.json"
+  },
+  "resnet152_fda_adaptif": {
+    "IoU_building": 0.8797246813774109,
+    "Precision_building": 0.939964771270752,
+    "Recall_building": 0.9320971369743347,
+    "F1_building": 0.9360142946243286,
+    "Pixel_Accuracy": 0.9786732196807861,
+    "Confusion_Matrix": [
+      [
+        11645726,
+        141034
+      ],
+      [
+        160863,
+        2208153
+      ]
+    ],
+    "Loss": 0.3316845553261893,
+    "source": "../output_v3_resnet152_fda_adaptif/v3_r152_fda_adaptif_b8/evaluation_aug_unet_r152_custom_E_imn_fda_adaptif/bpn_test_metrics_evaluate.json"
+  },
+  "resnet152_no_fda": {
+    "IoU_building": 0.8801133632659912,
+    "Precision_building": 0.9339392781257629,
+    "Recall_building": 0.9385407567024231,
+    "F1_building": 0.9362342953681946,
+    "Pixel_Accuracy": 0.9786046147346497,
+    "Confusion_Matrix": [
+      [
+        11629490,
+        157270
+      ],
+      [
+        145598,
+        2223418
+      ]
+    ],
+    "Loss": 0.3188886216708592,
+    "source": "../output_v3_resnet152_no_fda/v3_r152_bpn_only_b8/evaluation_aug_unet_r152_custom_E_imn_bpn_only/bpn_test_metrics_evaluate.json"
+  },
+  "resnet101_grid": {
+    "IoU_building": 0.853570282459259,
+    "Precision_building": 0.905971109867096,
+    "Recall_building": 0.936538577079773,
+    "F1_building": 0.9210011959075928,
+    "Pixel_Accuracy": 0.9707760214805603,
+    "Confusion_Matrix": [
+      [
+        16995912,
+        375424
+      ],
+      [
+        245109,
+        3617220
+      ]
+    ],
+    "Loss": 0.3861810355023904,
+    "source": "../output_v3_resnet101_grid/v3_r101_grid_b8_new/evaluation_aug_unet_r101_custom_E_imn_fdatrain/bpn_test_metrics_evaluate.json"
   }
 }
